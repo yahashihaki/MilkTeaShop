@@ -1,0 +1,64 @@
+
+@model IEnumerable<MilkTeaShop.Models.Product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<div class="heading">
+    <h1>Danh sách trà sữa</h1>
+
+    @Html.ActionLink(
+            "Xem giỏ hàng",
+            "Index",
+            "Cart",
+            null,
+            new { @class = "button" }
+        )
+</div>
+
+@if (TempData["CartMessage"] != null)
+{
+    <div class="cart-message">
+        @TempData["CartMessage"]
+    </div>
+}
+
+<div class="grid">
+    @foreach (var item in Model)
+    {
+        <article class="panel product-card">
+
+            <h2>@item.Name</h2>
+
+            <p class="price">
+                @item.Price.ToString("N0") đ
+            </p>
+
+            <div class="product-actions">
+
+                @using (Html.BeginForm(
+                    "QuickAdd",
+                    "Cart",
+                    FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("id", item.Id)
+
+                    <button type="submit">
+                        + Thêm vào giỏ
+                    </button>
+                }
+
+                @Html.ActionLink(
+                         "Chi tiết",
+                         "Details",
+                         new { id = item.Id },
+                         new { @class = "button secondary" }
+                     )
+
+            </div>
+
+        </article>
+    }
+</div>

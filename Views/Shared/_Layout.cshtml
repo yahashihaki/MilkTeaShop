@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewBag.Title - Milk Tea Shop</title><link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=2")" /></head>
+<body><header><nav><a class="brand" href="@Url.Action("Index", "Product")">Milk Tea Shop</a>
+@if (Session["AccountId"] != null) {
+    <a href="@Url.Action("Index", "Product")">Sản phẩm</a>
+    <a href="@Url.Action("Index", "Cart")">Giỏ hàng</a>
+    <span class="user">Xin chào, @Session["Username"]</span>
+    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class="inline" })) {
+        @Html.AntiForgeryToken()<button class="secondary" type="submit">Đăng xuất</button>
+    }
+}
+</nav></header><main>@RenderBody()</main><footer>Milk Tea Shop · Đồ án ASP.NET MVC</footer></body></html>

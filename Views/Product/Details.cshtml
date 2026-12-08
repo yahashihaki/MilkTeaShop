@@ -1,0 +1,10 @@
+@model MilkTeaShop.Models.Product
+@{ ViewBag.Title = "Chi tiết sản phẩm"; }
+<section class="panel"><h1>@Model.Name</h1><p class="price">@Model.Price.ToString("N0") đ</p><p>@Model.Description</p>
+@using (Html.BeginForm("Add", "Cart", FormMethod.Post, new { @class="inline" })) {
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", Model.Id)
+    <button type="submit">Thêm vào giỏ hàng</button>
+}
+@Html.ActionLink("Xem giỏ hàng", "Index", "Cart", null, new { @class="button secondary" })
+@Html.ActionLink("Quay lại", "Index", "Product")</section>

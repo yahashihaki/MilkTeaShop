@@ -1,0 +1,15 @@
+@model MilkTeaShop.Models.LoginModel
+@{ ViewBag.Title = "Đăng nhập"; }
+<section class="login panel"><h1>Đăng nhập</h1>
+@using (Html.BeginForm("Login", "Account", FormMethod.Post)) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <label for="Username">Tài khoản</label>
+    @Html.TextBoxFor(x=>x.Username, new { autocomplete="username" })
+    @Html.ValidationMessageFor(x=>x.Username)
+    <label for="Password">Mật khẩu</label>
+    @Html.PasswordFor(x=>x.Password, new { autocomplete="current-password" })
+    @Html.ValidationMessageFor(x=>x.Password)
+    <button type="submit">Đăng nhập</button>
+}
+</section>
